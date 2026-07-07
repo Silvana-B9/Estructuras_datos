@@ -1,0 +1,33 @@
+import os
+import random
+import re
+import sys
+
+def largestRectangle(h):
+    h.append(0)
+    stack = []
+    max_area = 0
+    i = 0
+    
+    while i < len(h):
+        if not stack or h[i] > h[stack[-1]]:
+            stack.append(i)
+            i += 1
+        else:
+            top_of_stack = stack.pop()
+            if not stack:
+                width = i
+            else:
+                width = i - stack[-1] - 1
+            area = h[top_of_stack] * width
+            max_area = max(max_area, area)
+            
+    return max_area
+
+if __name__ == '__main__':
+    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+    n = int(input().strip())
+    h = list(map(int, input().rstrip().split()))
+    result = largestRectangle(h)
+    fptr.write(str(result) + '\n')
+    fptr.close()
